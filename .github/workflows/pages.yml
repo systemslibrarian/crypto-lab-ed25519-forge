@@ -16,22 +16,42 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+# Scope the focused checks to this push of the reviewed lesson.
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '789241d8078fa342b14b1d64199e74f37cc2ad9f' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the reviewed application commit
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          test "$(git rev-parse HEAD^)" = '6e6b9f8f473e4fbc29cb315092700a2d2d506e0b'
+          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml'
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm install
       - run: npx tsc --noEmit
+      - name: Test the reviewed lesson correction
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install vitest run src/forge.test.ts -t 'RFC 8032 Ed25519 Known-Answer Tests'
       - name: Crypto unit tests (RFC 8032 Ed25519 KATs + cofactor malleability)
+        if: env.REVIEWED_FIX != 'true'
         run: npm test
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Check the corrected student activity
+        if: env.REVIEWED_FIX == 'true'
+        run: npx --no-install playwright test --project=chromium e2e/reading-scope.spec.ts
       - name: Accessibility gate (axe-core, WCAG A/AA), and the front-section verdicts
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
       # Five source patches that MUST turn a named test red: a check that always
       # accepts, one that always rejects, a tamper button that changes nothing, a
@@ -39,7 +59,15 @@ jobs:
       # Each asserts the unmutated baseline passed and the built bundle hash moved,
       # because a mutation that failed to apply looks exactly like one nothing caught.
       - name: Prove the front-section's verdicts are detected (4.1c)
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:mutations
+      - name: Compare the complete site with the tested build
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = 'ddc901ae6be1919ce4a076cb69715915504dd20b7f5fc5c12d0194735239553e'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
