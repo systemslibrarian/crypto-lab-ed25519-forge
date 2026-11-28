@@ -316,11 +316,11 @@
             </div>
             <div id="tab-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
               <h3>Ed25519 vs ECDSA</h3>
-              <p>Ed25519 uses deterministic nonces, derived from private key material and message, so nonce RNG failure cannot expose keys the way bad ECDSA nonce generation can. Its group has cofactor = 8, which affects validation rules and small-subgroup edge cases. Ed25519 is commonly batch-verified, often verifies around 2x faster than P-256 ECDSA in practical stacks, and always outputs compact 64-byte signatures (instead of variable-length DER encoding).</p>
+              <p>Correct Ed25519 signing derives its nonce from secret key material and the message, so it needs no fresh randomness for each signature. Key generation still needs strong randomness. Faults and leakage in an implementation can still expose signing material. Ed25519 signatures are 64 bytes. Verification speed depends on the implementation, hardware, workload and use of batching. This lab does not benchmark Ed25519 against P-256.</p>
 
               <div class="ecdsa-demo" id="ecdsa-demo">
                 <h4>Live: an ECDSA nonce slip leaks the whole private key</h4>
-                <p>This runs on real NIST <strong>P-256</strong> in your browser. A fresh keypair signs two different messages. When the nonce <em>k</em> repeats, the two signatures share the same <em>r</em>, and the private key <em>d</em> falls straight out of the algebra — then a brand-new message is signed with the recovered key and handed to the real <code>@noble/curves</code> P-256 verifier. This is the class of bug Ed25519's deterministic nonce makes impossible.</p>
+                <p>This runs on real NIST <strong>P-256</strong> in your browser. A fresh keypair signs two different messages. When the nonce <em>k</em> repeats, the two signatures share the same <em>r</em>, and the private key <em>d</em> falls straight out of the algebra — then a brand-new message is signed with the recovered key and handed to the real <code>@noble/curves</code> P-256 verifier. Correct deterministic nonce derivation avoids reliance on a per-signature random draw.</p>
                 <div class="ecdsa-actions">
                   <button id="ecdsa-reuse-btn" type="button">Reuse the nonce &rarr; recover key</button>
                   <button id="ecdsa-control-btn" type="button" class="preset-btn">Control: fresh nonces (safe)</button>
