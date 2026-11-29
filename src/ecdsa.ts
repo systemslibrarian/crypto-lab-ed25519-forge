@@ -16,10 +16,11 @@
  * and — the acceptance proof — used to sign a brand-new message that the real
  * @noble/curves P-256 verifier accepts against the untouched public key.
  *
- * Ed25519 cannot be attacked this way: its per-signature nonce is derived
- * deterministically from (private key, message), so two signings of different
- * messages never share exploitable nonce structure, and two signings of the
- * SAME message are byte-identical. Both facts are measured, not asserted.
+ * In a correct, fault-free Ed25519 execution, the per-signature nonce is derived
+ * deterministically from (private key, message), so the ordinary accidental
+ * exact-nonce-reuse attack demonstrated here does not apply; two signings of the
+ * same message are byte-identical. Active faults or leakage can still create
+ * exploitable related transcripts, so determinism is not a fault countermeasure.
  */
 
 import { p256 } from '@noble/curves/nist.js';
@@ -186,8 +187,8 @@ export type DeterminismResult = {
 
 /**
  * Sign the same (message, key) twice with real Ed25519 and MEASURE whether the
- * two 64-byte signatures are byte-for-byte identical. Nothing is asserted from
- * the inputs — the bytes are compared.
+ * two 64-byte signatures are byte-for-byte identical in this fault-free library
+ * execution. Nothing is asserted from the inputs — the bytes are compared.
  */
 export function ed25519SignTwice(message: string, privateKey: Uint8Array): DeterminismResult {
   const msg = new TextEncoder().encode(message);

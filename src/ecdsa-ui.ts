@@ -40,8 +40,8 @@ function renderEcdsa(out: HTMLElement, r: NonceReuseResult): void {
       <p class="ecdsa-verdict safe" data-verdict="safe">
         ✓ Nonces differed, so r₁ ≠ r₂ and there is no shared structure to exploit.
         Recovery is refused and the forgery attempt is <strong>REJECTED</strong>.
-        This is exactly the property a deterministic (or simply never-repeating)
-        nonce guarantees.
+        This is the ordinary fault-free case that correct deterministic (or simply
+        never-repeating) nonce generation provides; it is not a fault- or leakage-resistance claim.
       </p>`;
   } else {
     out.innerHTML = `${rows}

@@ -11,8 +11,8 @@
       "why": "a check that accepts everything still shows ACCEPTED on an untouched note",
       "observed": "KILLED",
       "baselinePassed": true,
-      "bundleBefore": "af83d6ed955860fd2da72c978fc32d339cca76486232671cc6bfb78ec6923764",
-      "bundleMutated": "ed3651972003b3bd70eccf3f62d4eab69a3185352d064d6e75fd50020eb018cf",
+      "bundleBefore": "77408dd470291acfc94f19fd82b4ad9a6cfd60dab6ac3d261ff282157ed7f52f",
+      "bundleMutated": "db17561a6bff77a67046a94aa96ac3270077af5b2eda6e42ed9502432ab6421e",
       "exitCode": 1
     },
     {
@@ -25,8 +25,8 @@
       "why": "a check that rejects everything still shows REJECTED after the tamper",
       "observed": "KILLED",
       "baselinePassed": true,
-      "bundleBefore": "af83d6ed955860fd2da72c978fc32d339cca76486232671cc6bfb78ec6923764",
-      "bundleMutated": "4301fdc10b30214101592d38a35b516b105ebd6dadd140cd8ccf763e6640d6cb",
+      "bundleBefore": "77408dd470291acfc94f19fd82b4ad9a6cfd60dab6ac3d261ff282157ed7f52f",
+      "bundleMutated": "e15bbbb43272056f3151255a87bd9d2998f38fcb95eda5ee61057d2bc7c59b32",
       "exitCode": 1
     },
     {
@@ -39,8 +39,8 @@
       "why": "the tamper button could appear to work while changing nothing",
       "observed": "KILLED",
       "baselinePassed": true,
-      "bundleBefore": "af83d6ed955860fd2da72c978fc32d339cca76486232671cc6bfb78ec6923764",
-      "bundleMutated": "699f33b254188905274c5a6c5afe424f9fc74dba5b23e18ddaa9b3f972738aed",
+      "bundleBefore": "77408dd470291acfc94f19fd82b4ad9a6cfd60dab6ac3d261ff282157ed7f52f",
+      "bundleMutated": "fa2f812e79e6b8e50abc545a2b67e0dcadc9767c1da9ea78ebb6c287fc5e23b5",
       "exitCode": 1
     },
     {
@@ -53,8 +53,8 @@
       "why": "rewriting the whole note still rejects, and stops making the point about exact bytes",
       "observed": "KILLED",
       "baselinePassed": true,
-      "bundleBefore": "af83d6ed955860fd2da72c978fc32d339cca76486232671cc6bfb78ec6923764",
-      "bundleMutated": "066decab9a0d64321e4ca92657fcc88bb36c5ff566fc65412b0e1e1d444f8a43",
+      "bundleBefore": "77408dd470291acfc94f19fd82b4ad9a6cfd60dab6ac3d261ff282157ed7f52f",
+      "bundleMutated": "098b42e1f7f7bc26e98ba20e1648e334c656d2ec60157c86f876104b24e951b3",
       "exitCode": 1
     },
     {
@@ -67,8 +67,8 @@
       "why": "the section is for readers who have not met hex yet",
       "observed": "KILLED",
       "baselinePassed": true,
-      "bundleBefore": "af83d6ed955860fd2da72c978fc32d339cca76486232671cc6bfb78ec6923764",
-      "bundleMutated": "4aea4015b1c8ce4868373648f510e63958dea17d3f34e240cd2d4fdb63ddb563",
+      "bundleBefore": "77408dd470291acfc94f19fd82b4ad9a6cfd60dab6ac3d261ff282157ed7f52f",
+      "bundleMutated": "aa1df583e3d2764a8590ff0ee8b67a7ccd8c3f7070d3df1f55feb31a9ad3b4a6",
       "exitCode": 1
     }
   ]

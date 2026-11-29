@@ -9,8 +9,8 @@
  *    "forgery" is REJECTED;
  *  - a hand-built SEC1 vector confirms the raw sign/recover math against noble's
  *    own public-key recovery so the arithmetic is not self-referential;
- *  - Ed25519 signing the same message twice is measured byte-for-byte identical,
- *    and two DIFFERENT messages produce different signatures without leaking.
+ *  - fault-free Ed25519 signing of the same message twice is measured
+ *    byte-for-byte identical, and different messages produce different signatures.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -82,12 +82,13 @@ describe('Ed25519 determinism, measured (not asserted from input)', () => {
     expect(r.identical).toBe(true);
   });
 
-  it('different messages give different signatures — but never leak the key', () => {
+  it('different messages give different signatures in this fault-free implementation', () => {
     const priv = ed25519.utils.randomSecretKey();
     const a = ed25519SignTwice('message A', priv);
     const b = ed25519SignTwice('message B', priv);
     expect(a.sigHex1).not.toBe(b.sigHex1);
-    // No shared-nonce structure exists to exploit: both are internally identical.
+    // This ordinary execution has no accidental exact-nonce reuse; the test does
+    // not model active fault injection or side-channel leakage.
     expect(a.identical).toBe(true);
     expect(b.identical).toBe(true);
   });

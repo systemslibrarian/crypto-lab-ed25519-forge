@@ -167,14 +167,14 @@ describe('scalarMultPath (animated [scalar]·G walk — must be REAL points)', (
   });
 });
 
-describe('cofactor / small-subgroup malleability (ZIP215 vs noble strict mode)', () => {
-  it('forges a signature that ZIP215 accepts but noble strict mode (zip215: false) rejects, for every torsion point', () => {
+describe('malicious-small-order-key message binding (ZIP215 vs noble strict mode)', () => {
+  it('constructs bytes that ZIP215 accepts but noble strict mode rejects for every torsion point', () => {
     for (let variant = 1; variant <= 7; variant++) {
       const forgery = forgeCofactorSignature('I never signed this', variant);
       expect(forgery.publicKey).toHaveLength(32);
       expect(forgery.signature).toHaveLength(64);
-      // This is the whole point of the exhibit: the two legitimate verification
-      // rules disagree on identical bytes.
+      // This is the whole point of the exhibit: the two library profiles disagree
+      // on identical bytes, without forging anything against an honest key.
       expect(forgery.zip215Valid).toBe(true);
       expect(forgery.strictValid).toBe(false);
     }

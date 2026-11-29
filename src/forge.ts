@@ -145,8 +145,8 @@ export function tamperSignature(signature: Uint8Array): Uint8Array {
 }
 
 /**
- * Demonstrates the real cofactor / small-subgroup malleability the README and
- * "Pitfalls & ZIP215" tab describe — without any hand-waving.
+ * Demonstrates the malicious-small-order-key message-binding failure the README
+ * and "Pitfalls & ZIP215" tab describe — without any hand-waving.
  *
  * Ed25519's group has cofactor h = 8, so eight low-order "torsion" points exist
  * whose order divides 8. `ED25519_TORSION_SUBGROUP` enumerates them. We take a
@@ -155,23 +155,25 @@ export function tamperSignature(signature: Uint8Array): Uint8Array {
  *   [8]·(R + [k]·A − [S]·B) == 0
  * that RFC 8032 §5.1.7, FIPS 186-5 §7.7 and ZIP215 all specify and that noble
  * checks in BOTH of its modes (ZIP215 is the default). We can therefore hand
- * it a signature we NEVER produced with a secret key: pick a scalar S, set
+ * the verifier bytes a normal secret-key signing execution NEVER produced:
+ * pick a scalar S, set
  * R = [S]·B, and the equation collapses to [8]·[k]·A = 0, which holds for any
  * message. ZIP215 verification ACCEPTS it.
  *
  * Noble's strict mode (`{ zip215: false }`) REJECTS it — not because RFC 8032
  * §5.1.7 or FIPS 186-5 §7.7 say so (both only decode, range-check S and test
- * the cofactored equation, which this forgery satisfies), but because noble
+ * the cofactored equation, which these bytes satisfy), but because noble
  * adds an explicit `A.isSmallOrder()` check in strict mode, beyond those
  * standards. The torsion points used here are canonically encoded, so decoding
  * succeeds in both modes and that one check flips the verdict. The same bytes,
- * verified two legitimate ways, disagree — exactly the cross-library ambiguity
+ * verified under two library profiles, disagree — exactly the cross-library ambiguity
  * that affected Monero and motivated ZIP-0215.
  *
- * This forges nothing about a real key holder; it shows that accepting
- * small-order keys makes a "signature" a meaningless artifact.
+ * This is not an EUF-CMA forgery against an honestly generated Ed25519 key. It
+ * shows that a malicious signer who chooses a small-order public key can defeat
+ * message binding under a permissive verifier profile.
  *
- * @param message   Message the forged signature is presented against.
+ * @param message   Message the crafted bytes are presented against.
  * @param variant   Which of the 7 non-identity torsion points to use (1..7).
  */
 export function forgeCofactorSignature(message: string, variant = 1): CofactorForgery {

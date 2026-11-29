@@ -681,7 +681,7 @@ body {
   color: var(--accent-strong);
 }
 
-/* ---- Live cofactor / ZIP215 malleability demo ------------------------ */
+/* ---- Live malicious-small-order-key / ZIP215 demo ------------------- */
 
 .cofactor-demo {
   margin-top: 1rem;

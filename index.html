@@ -223,7 +223,7 @@
             <p class="first-look-next">
               The three panels below are these same three steps with the bytes on show, and after them
               the lab goes further: deterministic nonces, and the cofactor-8 edge case where two
-              correct libraries disagree about the same signature.
+              verification profiles disagree about the same signature bytes.
             </p>
           </section>
 
@@ -304,7 +304,7 @@
 
           <details class="why-matters" id="why-matters">
             <summary>Why this matters</summary>
-            <p>Most signature schemes require a random nonce per signature. If that RNG fails - even once - your private key is exposed. Ed25519 eliminates this entire class of failure by deriving the nonce deterministically from the private key and message. Sony's PlayStation 3 was broken because their ECDSA implementation used a constant nonce. Ed25519 makes that mistake structurally impossible. The "Ed25519 vs ECDSA" tab runs this break live on real P-256: reuse the nonce and watch the private key fall out and forge a signature the real verifier accepts.</p>
+            <p>Correct Ed25519 signing removes dependence on a fresh random nonce for every signature: in an ordinary, fault-free execution, the nonce is derived from secret key material and the message. That prevents the classic accidental RNG-reuse failure shown by Sony's PlayStation 3 ECDSA implementation. It does not make key exposure structurally impossible. Active faults or leakage during nonce derivation or scalar multiplication can create exploitable transcripts and recover signing material; see <a href="https://doi.org/10.1007/978-3-319-89339-6_17" target="_blank" rel="noreferrer">Samwel and Batina's EdDSA fault-injection study</a>. The "Ed25519 vs ECDSA" tab runs the ordinary P-256 nonce-reuse break live and states that boundary.</p>
           </details>
 
           <section class="info-panel">
@@ -316,11 +316,11 @@
             </div>
             <div id="tab-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
               <h3>Ed25519 vs ECDSA</h3>
-              <p>Correct Ed25519 signing derives its nonce from secret key material and the message, so it needs no fresh randomness for each signature. Key generation still needs strong randomness. Faults and leakage in an implementation can still expose signing material. Ed25519 signatures are 64 bytes. Verification speed depends on the implementation, hardware, workload and use of batching. This lab does not benchmark Ed25519 against P-256.</p>
+              <p>In a correct, fault-free execution, Ed25519 signing derives its nonce from secret key material and the message, so it needs no fresh randomness for each signature. Key generation still needs strong randomness. Active faults and leakage in nonce derivation or scalar multiplication can still expose signing material; <a href="https://doi.org/10.1007/978-3-319-89339-6_17" target="_blank" rel="noreferrer">a practical EdDSA study</a> recovered a private scalar from correct and faulted transcripts. Ed25519 signatures are 64 bytes. Verification speed depends on the implementation, hardware, workload and use of batching; the <a href="https://eprint.iacr.org/2021/471" target="_blank" rel="noreferrer">Ed25519 case study</a> reports materially different timings across implementations and architectures. This lab does not benchmark Ed25519 against P-256.</p>
 
               <div class="ecdsa-demo" id="ecdsa-demo">
                 <h4>Live: an ECDSA nonce slip leaks the whole private key</h4>
-                <p>This runs on real NIST <strong>P-256</strong> in your browser. A fresh keypair signs two different messages. When the nonce <em>k</em> repeats, the two signatures share the same <em>r</em>, and the private key <em>d</em> falls straight out of the algebra — then a brand-new message is signed with the recovered key and handed to the real <code>@noble/curves</code> P-256 verifier. Correct deterministic nonce derivation avoids reliance on a per-signature random draw.</p>
+                <p>This runs on real NIST <strong>P-256</strong> in your browser. A fresh keypair signs two different messages. When the nonce <em>k</em> repeats, the two signatures share the same <em>r</em>, and the private key <em>d</em> falls straight out of the algebra — then a brand-new message is signed with the recovered key and handed to the real <code>@noble/curves</code> P-256 verifier. Correct deterministic nonce derivation avoids reliance on a per-signature random draw in fault-free execution; it is not a fault- or side-channel countermeasure.</p>
                 <div class="ecdsa-actions">
                   <button id="ecdsa-reuse-btn" type="button">Reuse the nonce &rarr; recover key</button>
                   <button id="ecdsa-control-btn" type="button" class="preset-btn">Control: fresh nonces (safe)</button>
@@ -340,7 +340,7 @@
             <div id="tab-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0" hidden>
               <h3>The Math</h3>
               <p>Ed25519 is built on a <strong>twisted Edwards</strong> curve of the form −x² + y² = 1 + d·x²y² over a prime field F<sub>p</sub> with p = 2²⁵⁵ − 19 (about 255 bits — that "25519" is the prime). The base point G is fixed; your private scalar multiplies G to produce the public point. Scalar multiplication is repeated point addition and doubling.</p>
-              <p class="math-note">Note on the picture: unlike the Weierstrass "draw a line, find the third intersection" chord-and-tangent rule you may have seen for secp256k1, twisted Edwards addition uses a single <em>unified</em> algebraic formula that works for <em>every</em> pair of points — even a point added to itself — with no special cases and no exceptional points. That completeness (no branches to leak timing) is a security feature, not just a convenience, which is why the geometric slope diagram is the wrong mental model here. The addition is arithmetic on coordinates:</p>
+              <p class="math-note">Note on the picture: unlike the Weierstrass "draw a line, find the third intersection" chord-and-tangent rule you may have seen for secp256k1, twisted Edwards addition uses a single <em>complete</em> algebraic formula that works for every pair of curve points, including doubling, without exceptional input cases. Complete formulas support branch-free addition code, but do not by themselves make an implementation constant-time or side-channel resistant. That is why the geometric slope diagram is the wrong mental model here. The addition is arithmetic on coordinates:</p>
               <pre class="ascii-diagram" tabindex="0" role="region" aria-label="Twisted Edwards addition formula">(x₁,y₁) + (x₂,y₂) = (x₃, y₃)
 
         x₁y₂ + x₂y₁                y₁y₂ + x₁x₂
@@ -352,8 +352,8 @@ one formula · all inputs · no exceptions</pre>
             </div>
             <div id="tab-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0" hidden>
               <h3>Pitfalls & ZIP215</h3>
-              <p class="plain-framing">In plain terms: a signature is supposed to prove that someone holding the secret key really signed this exact message. A specially chosen <em>fake</em> public key can break that promise — for some verifiers but not others. Below, you can watch one library, <strong>@noble/curves</strong>, in two <strong>verification modes</strong> look at the identical bytes and <strong>disagree</strong> on whether they are valid. That disagreement is the whole pitfall.</p>
-              <p>Before ZIP215-aligned behavior, signature acceptance around edge cases and cofactor clearing could vary by library, enabling practical malleability and consensus disagreement risks. Verifying the same signature in two different libraries could produce conflicting outcomes. Monero was impacted by this class of ambiguity. ZIP215 standardized consensus-safe verification behavior so implementations agree. Reference: <a href="https://zips.z.cash/zip-0215" target="_blank" rel="noreferrer">ZIP-0215</a>.</p>
+              <p class="plain-framing">In plain terms: a signature is supposed to bind a public key to one exact message. A malicious signer can choose a <em>small-order</em> public key that breaks that promise for some verifier profiles. This is a malicious-key message-binding failure, <strong>not an EUF-CMA forgery against an honestly generated Ed25519 key</strong>; see <a href="https://eprint.iacr.org/2020/823" target="_blank" rel="noreferrer">Brendel et al.</a> Below, one library, <strong>@noble/curves</strong>, runs two <strong>verification modes</strong> on identical bytes and disagrees on whether they are valid.</p>
+              <p>Implementations can also disagree about canonical <em>S</em>, encodings of <em>R</em> and <em>A</em>, small- and mixed-order components, and cofactored equations. The lab pins those broader classes with the twelve vectors from <a href="https://eprint.iacr.org/2020/1244" target="_blank" rel="noreferrer"><em>Taming the many EdDSAs</em></a>. The live exhibit below isolates the malicious-small-order-key case. Monero was affected by related cofactor ambiguity; <a href="https://zips.z.cash/zip-0215" target="_blank" rel="noreferrer">ZIP-0215</a> pins a consensus-safe profile for systems that adopt it.</p>
 
               <dl class="glossary">
                 <div class="glossary-item">
@@ -362,18 +362,18 @@ one formula · all inputs · no exceptions</pre>
                 </div>
                 <div class="glossary-item">
                   <dt>Cofactor 8</dt>
-                  <dd>The Ed25519 group is 8 times bigger than the "real" prime-order subgroup used for signing. Those 8 extra copies are where the 8 torsion points live — and where the malleability hides.</dd>
+                  <dd>The Ed25519 group is 8 times bigger than the prime-order subgroup used for honest signing keys. Those extra components contain the small-order points that can break malicious-key message binding.</dd>
                 </div>
                 <div class="glossary-item">
                   <dt>[8]·(R + [k]·A − [S]·B) == 0</dt>
-                  <dd>The cofactored verification check. <strong>A</strong> is the public key, <strong>B</strong> the base point, <strong>R</strong>/<strong>S</strong> the two halves of the signature. Multiplying by 8 (the cofactor) makes any torsion part of <strong>A</strong> vanish — which is precisely the hole the forgery drives through.</dd>
+                  <dd>The cofactored verification check. <strong>A</strong> is the public key, <strong>B</strong> the base point, <strong>R</strong>/<strong>S</strong> the two halves of the signature. Multiplying by 8 makes a small-order <strong>A</strong> vanish, so the accepted bytes need not prove control of an honest signing key.</dd>
                 </div>
               </dl>
 
               <div class="cofactor-demo">
-                <h4>Live: cofactor malleability</h4>
-                <p class="cofactor-lead">Ed25519's group has cofactor 8, so eight low-order "torsion" points exist. Using one of them as a <em>public key</em>, we can hand the verifier a 64-byte "signature" — split into its <span class="rs-key"><span class="rs-swatch rs-swatch-r"></span>R</span> and <span class="rs-key"><span class="rs-swatch rs-swatch-s"></span>S</span> halves below — that was never produced by any secret key. The forge trick simply sets <span class="rs-inline rs-inline-r">R</span> = [<span class="rs-inline rs-inline-s">S</span>]·B. The two <strong>legitimate</strong> verification rules then disagree on the identical bytes:</p>
-                <button id="cofactor-run" type="button">Forge against a small-order key</button>
+                <h4>Live: malicious small-order key breaks message binding</h4>
+                <p class="cofactor-lead">Ed25519's group has cofactor 8, so eight low-order "torsion" points exist. A malicious signer chooses one as the <em>public key</em> and presents a 64-byte string — split into its <span class="rs-key"><span class="rs-swatch rs-swatch-r"></span>R</span> and <span class="rs-key"><span class="rs-swatch rs-swatch-s"></span>S</span> halves below — that no normal signing execution produced. Setting <span class="rs-inline rs-inline-r">R</span> = [<span class="rs-inline rs-inline-s">S</span>]·B makes the cofactored equation pass for any message under the permissive profile. The two library modes then disagree on the identical bytes:</p>
+                <button id="cofactor-run" type="button">Test a malicious small-order key</button>
                 <div class="cofactor-grid" aria-hidden="true">
                   <div class="cofactor-field">
                     <span class="cofactor-field-label">Small-order public key (hex)</span>
@@ -388,7 +388,7 @@ one formula · all inputs · no exceptions</pre>
                   <div id="cofactor-zip215" class="cofactor-verdict neutral"><span class="cofactor-rule">ZIP215 (noble default)</span><span class="cofactor-result">—</span></div>
                   <div id="cofactor-strict" class="cofactor-verdict neutral"><span class="cofactor-rule">Strict mode (noble { zip215: false })</span><span class="cofactor-result">—</span></div>
                 </div>
-                <p id="cofactor-explain" class="cofactor-explain">The same bytes: accepted by one rule, rejected by the other. This is real — run it and inspect the two outputs. Both rules check the cofactored equation above; the strict REJECTS comes from an extra check the library adds in that mode — it refuses any small-order public key — which RFC 8032 §5.1.7 and FIPS 186-5 §7.7 do not themselves require (NIST places that check in SP 800-186 Appendix D.1.3.2 public-key validation instead). It also shows why systems that treat signatures as unique IDs must reject small-order keys.</p>
+                <p id="cofactor-explain" class="cofactor-explain">The same bytes: accepted by one mode, rejected by the other. This is not a forgery against an honest key. Both modes check the cofactored equation above; strict mode rejects because the library adds a small-order-public-key check that RFC 8032 §5.1.7 and FIPS 186-5 §7.7 do not place inside signature verification (NIST places it in SP 800-186 Appendix D.1.3.2 public-key validation). Systems must validate or otherwise constrain public keys before treating acceptance as proof of message ownership.</p>
               </div>
             </div>
             <div id="tab-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0" hidden>

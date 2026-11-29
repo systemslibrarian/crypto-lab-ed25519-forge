@@ -637,7 +637,7 @@ export function mountApp(): void {
     button.setAttribute('tabindex', button.classList.contains('active') ? '0' : '-1');
   }
 
-  // --- Live cofactor / small-subgroup malleability demo (Pitfalls & ZIP215) ---
+  // --- Live malicious-small-order-key message-binding demo (Pitfalls & ZIP215) ---
   const cofactorRun = document.querySelector<HTMLButtonElement>('#cofactor-run');
   const cofactorPubkey = document.querySelector<HTMLOutputElement>('#cofactor-pubkey');
   const cofactorSig = document.querySelector<HTMLOutputElement>('#cofactor-sig');
@@ -670,7 +670,7 @@ export function mountApp(): void {
       setVerdict(cofactorStrict, forgery.strictValid);
 
       announce(
-        `Cofactor demo: ZIP215 ${forgery.zip215Valid ? 'accepts' : 'rejects'}, ` +
+        `Small-order-key demo: ZIP215 ${forgery.zip215Valid ? 'accepts' : 'rejects'}, ` +
           `noble strict mode (zip215: false) ${forgery.strictValid ? 'accepts' : 'rejects'} the same bytes.`,
       );
     });
