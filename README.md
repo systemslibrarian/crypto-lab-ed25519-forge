@@ -2,7 +2,7 @@
 
 ## What It Is
 
-Ed25519 Forge is an interactive browser demo of Ed25519 keypair generation, message signing, and signature verification using the `@noble/curves` library. Ed25519 is an Edwards-curve Digital Signature Algorithm providing 128-bit security equivalent, operating on the twisted Edwards form of Curve25519 over a ~255-bit prime field. It produces compact, deterministic signatures: in a correct, fault-free execution, the nonce is derived from secret key material and the message instead of a fresh random draw, preventing the ordinary weak-RNG and accidental-reuse failures that affect randomized signing. Determinism is not a defense against active faults or side-channel leakage. The security model assumes the hardness of the elliptic curve discrete logarithm problem on Curve25519.
+Ed25519 Forge is an interactive browser demo of Ed25519 keypair generation, message signing, and signature verification using the `@noble/curves` library. Ed25519 is an Edwards-curve Digital Signature Algorithm with a roughly 128-bit classical security target under its assumptions, operating on edwards25519 over a ~255-bit prime field. X25519 is a separate Diffie-Hellman function on the related Montgomery curve; neither scheme is post-quantum. Ed25519 produces compact, deterministic signatures: in a correct, fault-free execution, the nonce is derived from secret key material and the message instead of a fresh random draw, preventing the ordinary weak-RNG and accidental-reuse failures that affect randomized signing. Signing an identical message with the same key intentionally repeats the nonce and signature; this does not give the distinct-message equations needed for the reuse attack. Determinism is not a defense against active faults or side-channel leakage. The security model assumes the hardness of the elliptic curve discrete logarithm problem and the required properties of the hash function.
 
 ## When to Use It
 
@@ -50,7 +50,7 @@ The crypto is covered by a Vitest suite (`npm test`, wired into the deploy gate)
 ## Real-World Usage
 
 - **OpenSSH** — Ed25519 has been supported since OpenSSH 6.5 (2014) and is the `ssh-keygen` default since 9.5 (2023), used for both user authentication and host keys.
-- **Signal Protocol** — Signal uses Ed25519 (via XEdDSA) for identity keys and signed prekeys in the X3DH key agreement protocol.
+- **Signal Protocol** — Signal specifies [XEdDSA](https://signal.org/docs/specifications/xeddsa/), which creates EdDSA-compatible signatures from Montgomery-format keys and includes an additional random input. It is related to, but not the plain Ed25519 key-generation and signing procedure demonstrated here.
 - **Zcash** — Ed25519 signatures appear in the Zcash consensus rules, which is why ZIP-215 had to pin down exactly which signatures every implementation must accept.
 - **TLS 1.3** — Ed25519 is a named signature scheme (ed25519 in RFC 9846) for certificate verification and handshake authentication.
 - **age encryption tool** — age's native recipients and identities are **X25519**, not Ed25519. As a convenience feature age also accepts `ssh-ed25519` (and `ssh-rsa`) SSH public keys as recipients, which is an interoperability path for existing SSH infrastructure rather than age's own key format.
@@ -63,6 +63,14 @@ cd crypto-lab-ed25519-forge
 npm install
 npm run dev
 ```
+
+## Further reading
+
+- [RFC 8032 §5.1 and §8](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1) — primary Ed25519 specification and security considerations.
+- [RFC 7748 §5](https://www.rfc-editor.org/rfc/rfc7748.html#section-5) — X25519's distinct function and encoding.
+- [Signal's XEdDSA specification](https://signal.org/docs/specifications/xeddsa/) — Montgomery-format keys, signature compatibility and the random signing input.
+- [Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://arxiv.org/abs/quant-ph/9508027) — why a classical security target does not mean post-quantum protection.
+- [CEO Economy: Elliptic curve cryptography explained](https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum) (10 December 2026) — secondary overview. The specifications above support the exact algorithm, encoding and nonce distinctions.
 
 ## Related Demos
 

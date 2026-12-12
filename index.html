@@ -153,20 +153,21 @@
           <header class="cl-hero">
             <div class="cl-hero-main">
               <h1 class="cl-hero-title">Ed25519 Forge</h1>
-              <p class="cl-hero-sub">EdDSA · Curve25519 · RFC 8032</p>
+              <p class="cl-hero-sub">EdDSA · edwards25519 · RFC 8032</p>
               <p class="cl-hero-desc">Make a pair of keys, sign a note, then change one character and watch the check fail — then go deeper, into signing that is identical every time and the edge cases a verifier has to screen for.</p>
             </div>
             <aside class="cl-hero-why" aria-label="Why it matters">
               <span class="cl-hero-why-label">WHY IT MATTERS</span>
-              <p class="cl-hero-why-text">A signature is what lets anyone check that a message came from you and has not been altered since. Most schemes need a fresh random number for every signature, and one slip gives away the private key — that is how the PlayStation 3 was broken. Ed25519 removes that particular risk by design.</p>
+              <p class="cl-hero-why-text">A signature binds a message to a public key. You must also know whose key it is. Ed25519 derives its signing nonce from secret material and the message, avoiding dependence on fresh per-signature randomness in correct execution. Keys still need secure generation, and implementations still need fault and side-channel defenses.</p>
             </aside>
           </header>
 
           <section class="first-look" id="first-look" aria-labelledby="first-look-h">
             <h2 id="first-look-h">Start here: sign a note, then change it</h2>
             <p class="first-look-lead">
-              A signature proves two things at once: that a note came from you, and that nobody has
-              altered it since. You need no mathematics to watch that happen — three buttons, in order.
+              Verification checks whether the signature matches this exact note and public key.
+              Connecting that key to a person is a separate trust decision. You need no mathematics
+              to watch the check work — three buttons, in order.
               Everything here runs real Ed25519 in your browser; the only thing being hidden is the
               notation.
             </p>
@@ -253,7 +254,7 @@
             <article class="panel" id="panel-sign" aria-labelledby="panel-sign-h">
               <h2 id="panel-sign-h"><span class="step-badge" aria-hidden="true">2</span>Sign</h2>
               <label for="sign-message">Message</label>
-              <textarea id="sign-message" rows="4" autocomplete="off">The nonce never repeats.</textarea>
+              <textarea id="sign-message" rows="4" autocomplete="off">Same key, same message, same signature.</textarea>
               <div class="sign-actions">
                 <button id="sign-message-btn" type="button" disabled>Sign Message</button>
                 <button id="sign-again-btn" type="button" disabled title="Sign the same message a second time">Sign Again</button>
@@ -330,7 +331,7 @@
 
               <div class="ecdsa-demo" id="determinism-measure">
                 <h4>Live: Ed25519 signs the same message twice — measured</h4>
-                <p>The claim that Ed25519 is deterministic is checked, not asserted: the same message is signed twice with a fresh key and the two 64-byte signatures are compared byte-for-byte, right here.</p>
+                <p>The claim that Ed25519 is deterministic is checked, not asserted: the same message is signed twice with a fresh key and the two 64-byte signatures are compared byte-for-byte, right here. The nonce also repeats for that identical key and message; this is the intended behavior. It does not provide the two different-message equations used in the nonce-reuse attack.</p>
                 <div class="ecdsa-actions">
                   <button id="determinism-measure-btn" type="button">Sign twice &amp; compare bytes</button>
                 </div>
@@ -393,8 +394,19 @@ one formula · all inputs · no exceptions</pre>
             </div>
             <div id="tab-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0" hidden>
               <h3>Where It's Used</h3>
-              <p>Ed25519 appears in Signal, SSH (supported by OpenSSH since 6.5 in 2014, the <code>ssh-keygen</code> default since 9.5 in 2023), TLS 1.3 deployments, and Zcash-related systems. The age encryption tool is a partial exception: its native recipients are X25519, and it accepts <code>ssh-ed25519</code> keys only as an interoperability path. Ethereum account signatures use secp256k1, while consensus-layer cryptography in adjacent ecosystems often involves BLS-style primitives.</p>
+              <p>Ed25519 appears in SSH (supported by OpenSSH since 6.5 in 2014, the <code>ssh-keygen</code> default since 9.5 in 2023), TLS 1.3 deployments, and Zcash-related systems. Signal specifies the related <a href="https://signal.org/docs/specifications/xeddsa/">XEdDSA scheme</a>, which uses Montgomery-format keys and an additional random input for signing; it is not the plain Ed25519 key-generation and signing procedure demonstrated here. The age encryption tool is another distinction: its native recipients are X25519, and it accepts <code>ssh-ed25519</code> keys only as an interoperability path. Ethereum account signatures use secp256k1, while consensus-layer cryptography in adjacent ecosystems often involves BLS-style primitives.</p>
+              <p><strong>Names and roles:</strong> <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1">Ed25519</a> signs on edwards25519; <a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-5">X25519</a> performs Diffie-Hellman using Curve25519. Both public keys occupy 32 bytes, but their encodings and purposes differ. The roughly 128-bit security target is classical; <a href="https://arxiv.org/abs/quant-ph/9508027">Shor's discrete-log algorithm</a> on a sufficiently capable quantum computer threatens both schemes.</p>
             </div>
+          </section>
+
+          <section class="info-panel" aria-labelledby="reading-heading">
+            <h2 id="reading-heading">Further reading</h2>
+            <ul>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1">RFC 8032 §5.1 and §8</a> — primary Ed25519 specification: key generation, deterministic signing, verification and implementation considerations.</li>
+              <li><a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-5">RFC 7748 §5</a> — X25519's separate key-agreement function and encoding.</li>
+              <li><a href="https://signal.org/docs/specifications/xeddsa/">Signal's XEdDSA specification</a> — how the related signature scheme differs from plain Ed25519.</li>
+              <li><a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum">CEO Economy: Elliptic curve cryptography explained</a> (10 December 2026) — secondary overview; use the specifications above for the exact algorithm and nonce behavior.</li>
+            </ul>
           </section>
 
           <section class="related-links" aria-label="Related crypto-lab demos">

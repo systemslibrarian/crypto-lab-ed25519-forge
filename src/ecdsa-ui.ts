@@ -76,7 +76,7 @@ export function mountEcdsaDemo(): void {
   detBtn?.addEventListener('click', () => {
     if (!detOut) return;
     const priv = ed25519.utils.randomSecretKey();
-    const r = ed25519SignTwice('The nonce never repeats.', priv);
+    const r = ed25519SignTwice('Same key, same message, same signature.', priv);
     detOut.hidden = false;
     detOut.innerHTML = `
       <dl class="ecdsa-rows">
