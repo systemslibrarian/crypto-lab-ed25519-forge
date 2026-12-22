@@ -1208,3 +1208,47 @@ body {
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+}
+.challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-strong);
+  --student-accent-ink: #11181e;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-surface);
+  --student-surface: var(--bg-elevated);
+  --student-surface-2: var(--bg-surface);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--line-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--bg-surface);
+  --student-ok: var(--valid);
+  --student-ok-bg: var(--valid-tint);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--neutral);
+  --student-warning-bg: var(--changed-tint);
+  --student-alarm: var(--invalid);
+  --student-alarm-bg: #3a1d24;
+  --student-alarm-ink: var(--text);
+  --student-display: 'Sora', 'Avenir Next', 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}

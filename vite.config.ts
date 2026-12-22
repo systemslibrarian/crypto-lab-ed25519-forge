@@ -1,4 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
+import pyodideAssets from 'crypto-lab-hidden-bit/vite-pyodide';
+import pythonKit from 'crypto-lab-hidden-bit/vite-python-kit';
 
 // Inline the emitted stylesheet into a <style> tag and drop the <link>, so the
 // (small) CSS is no longer a render-blocking request on first paint.
@@ -28,5 +30,7 @@ function inlineCss(): Plugin {
 
 export default defineConfig({
   base: '/crypto-lab-ed25519-forge/',
-  plugins: [inlineCss()],
+  build: { target: 'es2022' },
+  worker: { format: 'es' as const },
+  plugins: [pyodideAssets(), pythonKit({ directory: 'python', fileName: 'ed25519-forge-python-kit.zip', prefix: 'ed25519-forge-python-kit' }), inlineCss()],
 });

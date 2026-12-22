@@ -4,6 +4,8 @@
 
 Ed25519 Forge is an interactive browser demo of Ed25519 keypair generation, message signing, and signature verification using the `@noble/curves` library. Ed25519 is an Edwards-curve Digital Signature Algorithm with a roughly 128-bit classical security target under its assumptions, operating on edwards25519 over a ~255-bit prime field. X25519 is a separate Diffie-Hellman function on the related Montgomery curve; neither scheme is post-quantum. Ed25519 produces compact, deterministic signatures: in a correct, fault-free execution, the nonce is derived from secret key material and the message instead of a fresh random draw, preventing the ordinary weak-RNG and accidental-reuse failures that affect randomized signing. Signing an identical message with the same key intentionally repeats the nonce and signature; this does not give the distinct-message equations needed for the reuse attack. Determinism is not a defense against active faults or side-channel leakage. The security model assumes the hardness of the elliptic curve discrete logarithm problem and the required properties of the hash function.
 
+In the Challenge at the end of the page, students write a small Python program that makes a signature for a small-order public key, run it in the browser, and measure how often it wins.
+
 ## When to Use It
 
 - **SSH authentication keys** — Ed25519 has been supported by OpenSSH since 6.5 (2014) and is the `ssh-keygen` default since 9.5 (2023), offering short keys (32-byte public) and fast operations compared to RSA.
@@ -25,6 +27,7 @@ The demo lets you generate an Ed25519 keypair, sign an arbitrary text message, a
 2. **Sign with a determinism demonstrator** — sign a message, then hit **Sign Again**: the two signatures are shown side by side with an **IDENTICAL — same key + same message always yields the same signature** verdict in green. Edit one character of the message and re-sign to watch the signature change completely (**CHANGED**). This makes Ed25519's headline deterministic-nonce property observable, not merely asserted.
 3. **Verify with one-click failure presets** — beyond the single-bit tamper, **Different public key** and **Modified message** buttons pre-fill a real failing scenario and produce **INVALID**, so the learner explores the failure surface without hand-editing hex.
 4. **Live malicious-small-order-key / ZIP215 message-binding failure** — the standout exhibit (below), now scaffolded with plain-language framing and an inline glossary for *torsion point*, *cofactor 8*, and the verification equation.
+5. **Challenge in Python** — write the signature from exhibit 4 yourself, for a new message and a new small-order key in every game, and measure the success rate.
 
 The **Pitfalls & ZIP215** tab includes a live malicious-key message-binding exhibit. It takes one of the eight low-order (torsion) points as an attacker-chosen "public key" and hands the verifier a 64-byte string that no normal secret-key signing execution produced. Because a small-order key vanishes from the *cofactored* verification equation `[8]·(R + [k]·A − [S]·B) == 0` — the equation RFC 8032 §5.1.7, FIPS 186-5 §7.7 and ZIP 215 all specify — the demo's default verifier (`@noble/curves` in its ZIP 215 mode) **accepts** it for any message, while the same library's strict mode (`{ zip215: false }`) **rejects** the identical bytes. This is a message-binding failure for a maliciously chosen small-order key, not an EUF-CMA forgery against an honestly generated Ed25519 public key; [Brendel et al.](https://eprint.iacr.org/2020/823) analyze that distinction explicitly. The strict verdict is not produced by the standards' verification equation: noble's strict mode checks the same cofactored equation, but first rejects any public key of small order, an extra check the library adds deliberately and documents as going beyond RFC 8032 / FIPS 186-5 (see the standards note below). This is one concrete verifier-profile disagreement of the wider class catalogued by [Chalkias, Garillot and Nikolaenko](https://eprint.iacr.org/2020/1244). All of this is real, not simulated — the two verdicts are computed live from `@noble/curves`.
 
@@ -38,6 +41,32 @@ The crypto is covered by a Vitest suite (`npm test`, wired into the deploy gate)
 - **Round-trip and forgery rejection** — sign/verify, wrong-message rejection, wrong-key rejection, single-bit tamper rejection, and determinism.
 - **Malicious-small-order-key message binding** — the ZIP215-vs-strict divergence above is asserted for every torsion point, with an explicit statement and control showing this is not a forgery against a normal prime-order key.
 - **Twelve-vector verifier profile** — the exact Appendix C vectors from *Taming the many EdDSAs* pin the installed `@noble/curves` 2.4.0 behavior for non-canonical `S`, `R` and `A`, small- and mixed-order points, the cofactored-only equation and premature hash reduction. The tests distinguish decoding, small-order-key, scalar and verification-equation rejection.
+
+## Challenge: Sign for a Small-Order Key in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/#challenge) lets students write and run Python in the page. It has one exercise at beginner level.
+
+| | |
+| --- | --- |
+| The program receives | a new message, a public key `A` of small order, and the encodings of all eight small-order points |
+| It may ask for | the point `S·B` for up to 8 numbers `S` of its choice |
+| It must return | a signature: exactly 64 bytes, `R` followed by `S` |
+
+A small-order point becomes the zero point when it is multiplied by 8. Nobody who generates a key in the normal way gets such a public key. The game picks one of the seven that are not the zero point itself.
+
+A game is won only when all of these are true:
+
+1. ZIP215 mode accepts the 64 bytes for this message and this key.
+2. `S` is not 0. With `S = 0` even 64 zero bytes are accepted, so that does not count.
+3. Strict mode rejects the same 64 bytes.
+
+Strict mode rejects every small-order key before it looks at the equation. So the third condition holds in every game, whatever the message is.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. The worked solution wins every game. The starter wins none, and neither does a program that returns the public key as `R`. A random answer wins with a chance below 2⁻²⁵⁰. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about small-order keys that the game makes on purpose. It says nothing about a key that was generated in the normal way.
+
+Both decisions come from the same `@noble/curves` calls as in exhibit 4. The rules of the game are in `src/challenge/small-order.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `ed25519-forge-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -63,6 +92,23 @@ cd crypto-lab-ed25519-forge
 npm install
 npm run dev
 ```
+
+## Build & Verify
+
+```bash
+npm test                          # the Python kit tests, then the unit tests
+npm run build                     # reading list check, type check and production build
+npm run test:a11y                 # browser and accessibility tests on that build
+npm run test:mutations            # deliberate mistakes in the lab itself
+npm run test:challenge-mutations  # deliberate mistakes in the rules of the Challenge
+```
+
+- **54 unit tests**, 13 of them for the Challenge.
+- **14 tests for the Python kit**, which has its own separate Python version of both verification modes.
+- **30 browser tests**. They run real Python in the page, and they check the panel for accessibility problems after a finished run.
+- **48 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+
+`python/fixtures/small-order.json` holds the values that the page and the kit must both reproduce. They were computed with the Python code printed in RFC 8032 section 6, not with this lab's code. The file also holds public keys and signatures from RFC 8032 section 7.1, and the twelve vectors that the authors of *Taming the Many EdDSAs* published, with the published ZIP215 results.
 
 ## Further reading
 

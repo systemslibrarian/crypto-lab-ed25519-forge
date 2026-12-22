@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-12-22T04:08:23.516Z",
+  "testFile": "src/challenge/small-order.test.ts",
+  "sourceSha256": "3bf38dea4ca9d5ab84b6206d5c84ba0d79c9709d4c7e08609cd92e2ab4a1bc4e",
+  "baselineArtifactSha256": "47f8f919143f0059c0a768ffd356e03c084649da88532f051e07153f06a40ec0",
+  "restoredArtifactSha256": "47f8f919143f0059c0a768ffd356e03c084649da88532f051e07153f06a40ec0",
+  "mutations": [
+    {
+      "name": "ZIP215 mode is not asked",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "f2e4c286e14b38fe3179d4978a243b0a9f32a181c58b897e32bd719287034d6d",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "ZIP215 acceptance is dropped from the win",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "01056f8d73cd8b4c821470fe5cc3beef265a3b245197bdf5119fe9ca68f0d3ef",
+      "failedTest": "never gives a win to an answer without the idea"
+    },
+    {
+      "name": "S = 0 is dropped from the win",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "2672b395c78a46320a2bac5ed68d1457cdf98783cdb3f46959a13be77cd9728f",
+      "failedTest": "never gives a win to an answer without the idea"
+    },
+    {
+      "name": "the strict rejection is dropped from the win",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "56ed2fdafcb4f142266ded6c33fa86522281408c2b48c62ffca3d5a654b2a863",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "only the lowest byte of S is looked at",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "6d7a0516b3db405c45f1c7d1b2de7ae214d628acb0e3061a540286d83dee4327",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "R counts as part of S",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "c0762487f20d94263b851149c579a76154e8680803e112c42c02939afe8e9f04",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "strict mode runs with the rules of ZIP215",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "5b05d80ad4be74060550b8d344fb9d25b2af0647b13e85e8b25c25d85dc04362",
+      "failedTest": "judges the computed answers and the published vectors as the fixture requires"
+    },
+    {
+      "name": "the strict rejection is always assumed",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "efb5528534a2c9a13a9ccdcc41baf5aab0e7533dc46596c09d5f7dd7f01144b4",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "the message is ignored by ZIP215 mode",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "097b6f9114ec4b5bb9a8518ded0ca59fa8de7bd4c01092bcd3829c132f972990",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "a small-order key is always used in place of the given key",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "353d4d9d6abafe76d570724262fb7694fd8b20ccdedf242e7f45a0c9c8c9819a",
+      "failedTest": "accepts the same bytes for every message and every small-order key, but not for a normal key"
+    },
+    {
+      "name": "the message is ignored by strict mode",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "b70de4911fa51b1bd7ad36ef815416cc15a1fb734b67a3c73fcbf7b5d60a3f8f",
+      "failedTest": "needs a ZIP215 yes, an S that is not 0 and a strict no, each on its own"
+    },
+    {
+      "name": "the game does not use the decision",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "f23a4a0860a4c8310fa4f90bfd548e9d6d1bfadc1388c1d7ab4ac83397926188",
+      "failedTest": "is won in every fresh game by R = S·B, and never by an R that does not fit S"
+    },
+    {
+      "name": "the key is always the same",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "e31aeeae6de7dcc78cc6661690948f2f436356a9701d0b227e45f55977d6c733",
+      "failedTest": "writes a new message for every game and uses all seven small-order keys"
+    },
+    {
+      "name": "the zero point can be the key",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "b9ecaa172faea95d9916b6457d97e02e693acdb97f4db63a864a9a7c44a1421f",
+      "failedTest": "writes a new message for every game and uses all seven small-order keys"
+    },
+    {
+      "name": "some keys are never used",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "1e7b6036c890e1be3c290fe7a72df1b63f4265e5ee117cf8da1b769d9aff5912",
+      "failedTest": "writes a new message for every game and uses all seven small-order keys"
+    },
+    {
+      "name": "the user in the message is always the same",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "10312c0ad528e4b912ad37591fa892bac133294732951a8618db893f3aa6a871",
+      "failedTest": "writes a new message for every game and uses all seven small-order keys"
+    },
+    {
+      "name": "the amount in the message is always the same",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "a588c5741e3ac7edf0941fed1a91a081103444c4c958302c71ed6ac63e40a6c6",
+      "failedTest": "writes a new message for every game and uses all seven small-order keys"
+    },
+    {
+      "name": "info() gives out another message",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "1bdb20d096e64d788eda31c1dd015d08e4e4146c3e16c71d9ea7fde22ea5f113",
+      "failedTest": "pins the limits and gives out the message, the key and the eight small-order points"
+    },
+    {
+      "name": "info() gives out another key",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "613840c73e417567a79ca4446182157fe20ead9863c2827cd8801f1527195d65",
+      "failedTest": "pins the limits and gives out the message, the key and the eight small-order points"
+    },
+    {
+      "name": "info() leaves one small-order point out",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "debc13b62ba80fff99e9af4657192d05ed07780af4e9804a8f77cd2cf2e8e735",
+      "failedTest": "pins the limits and gives out the message, the key and the eight small-order points"
+    },
+    {
+      "name": "info() accepts any argument",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "c2166d85f99e27795683f88c5237ae74b0a73aa93a5ca78bde266f8056280d99",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "info() accepts a list with something in it",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "8487620d5b70a6a5dadef8705fb43ba0e2c334922d9df3f9511368578ebadcab",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "the highest byte of S comes first",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "c5395c8c0ff91e6562328bdca39ae8bbae6c904b14473d6108b9b26f1ac1f08d",
+      "failedTest": "multiplies the base point as RFC 8032 section 7.1 requires"
+    },
+    {
+      "name": "multiply_base accepts another length",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "a43d2524b5d4abbdd139cb774ed1000d18a8a5ccc6caaa7b9ef15748d3093cf9",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "multiply_base accepts another type",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "2420b5f3cf58240d3409238c325f66fdcb7f41ebc8536b336e63515439c6a005",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "multiply_base accepts S = L",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "550df0783b378b582b8092b1ca426540877ca0b19e5ec72414a081e949aef2fb",
+      "failedTest": "stops the game on a wrong argument"
+    },
+    {
+      "name": "multiply_base starts from another point",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "7a6e8ef5b690b8753302459f3dbf144040fbfd1e456b8eb3a4e226e984085c89",
+      "failedTest": "multiplies the base point as RFC 8032 section 7.1 requires"
+    },
+    {
+      "name": "an answer of another type is read",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "961a9f6c66d088aa31540a2083a5226393c858515ad0f6cc74f72fe83d441442",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "an answer may be longer",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "1a3aef3e1fb9f351b14444036cffab1fe4d218f6bc055c27a36de33a09637876",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "an answer may be shorter",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "f7eb18a0343f8e8ff9d12527c76dc8fe1c3f8e370f0b6cffe10176fe874ea0fa",
+      "failedTest": "stops the game on a wrong return type or length"
+    },
+    {
+      "name": "more info() calls",
+      "file": "src/challenge/limits.ts",
+      "artifactSha256": "359b3a69139c6fa7d47bf61894266041cfd8e08519ec063576342f0595badbbf",
+      "failedTest": "pins the limits and gives out the message, the key and the eight small-order points"
+    },
+    {
+      "name": "more multiply_base() calls",
+      "file": "src/challenge/limits.ts",
+      "artifactSha256": "ae5145077aa033fd9d690728e2fc7d44935a6c59b743d1dc2d9ba1eff38806f9",
+      "failedTest": "pins the limits and gives out the message, the key and the eight small-order points"
+    },
+    {
+      "name": "the info() limit is not connected",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "721c28e20b221aa5a24a9e97270892cc7d8ba943e6e9add5eb7498e7c636cc9b",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "the multiply_base() limit is not connected",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "d642c004c6fc45bf8e85bde2f16ae0e22ae5d6ad958664335553360b77c509eb",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "multiply_base() is free",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "5e21c29d7b23f25ac3e8b667c51c10d0512d8eee93c10ff419bc8ef60fe48d71",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "info() uses the budget",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "86cd12250b373dd5419ce0cd860415fe8a220e514fc785830507f8fefba0e9bf",
+      "failedTest": "stops the game after too many calls"
+    },
+    {
+      "name": "S that is too large is not named",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "9b741172d1f3b33a10adb21b03d864c771e182d2bc65c9443fc6514f7ad47bf1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "S = L is not called too large",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "01a179dbbcaeca271cc283e5925d0ebcc7b2b89387575c300bac06aaa2ff7b68",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a second way to write a point is called no point",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "2c27db11cefe1641c50605d38a0db0c7ac72d10cb14520a37540fb142a5a2473",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an R that is not a point is not named",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "09f721251fd79cad66922c26b30e65bf612648260a26281b36cb1fdd22533171",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "S = 0 is not named",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "14f9b816e59a2839ce19971326358b4db90fbac32819413b05f2c77a91230a87",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the acceptance by strict mode is not named",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "bc7a0e464cbee77d0bc0191d371186dad1098108b4b667ede316ce174dde9bb2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the loss text of ZIP215 mode is missing",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "71365b151945d5ccab05b2259177949a5191e88d31659c539ba1fd104440daff",
+      "failedTest": "is won in every fresh game by R = S·B, and never by an R that does not fit S"
+    },
+    {
+      "name": "the record swaps the halves",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "449c55338baa79dd37e5dfb96cf4ee8a61a1c7e6c31bfa2f744e23b5ef4de9ed",
+      "failedTest": "records the message, the key, both halves and both decisions"
+    },
+    {
+      "name": "the record shows R in place of S",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "ad7723d2d6d1732ceab80000ed97feaa1e0435f9f68f18fe5d64c9f188393bdd",
+      "failedTest": "records the message, the key, both halves and both decisions"
+    },
+    {
+      "name": "the record is wrong about S = 0",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "4043c38aa75b8ff0f499e7b52b01873629e82956afd0825ef1ebda5ce83dd52e",
+      "failedTest": "records the message, the key, both halves and both decisions"
+    },
+    {
+      "name": "the record shows the wrong ZIP215 decision",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "2d2761cadc78348ffcaa7c71878ae251f82fa7a2b5d39a5a04852087e4177bb1",
+      "failedTest": "records the message, the key, both halves and both decisions"
+    },
+    {
+      "name": "the record shows the wrong strict decision",
+      "file": "src/challenge/small-order.ts",
+      "artifactSha256": "f449460b439c3f7a3b89045103cd520d6958d27185a4fa2521ca32d4be17c716",
+      "failedTest": "records the message, the key, both halves and both decisions"
+    }
+  ],
+  "allKilled": true
+}
