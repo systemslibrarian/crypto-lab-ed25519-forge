@@ -110,12 +110,6 @@ npm run test:challenge-mutations  # deliberate mistakes in the rules of the Chal
 
 `python/fixtures/small-order.json` holds the values that the page and the kit must both reproduce. They were computed with the Python code printed in RFC 8032 section 6, not with this lab's code. The file also holds public keys and signatures from RFC 8032 section 7.1, and the twelve vectors that the authors of *Taming the Many EdDSAs* published, with the published ZIP215 results.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -148,3 +142,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

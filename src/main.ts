@@ -3,10 +3,13 @@ import { mountApp } from './ui';
 import { mountFirstLook } from './first-look';
 import { mountEcdsaDemo } from './ecdsa-ui';
 import { mountEd25519Challenge } from './student-challenge';
+import { mountExhibitStrip } from './exhibit-strip';
 
 mountFirstLook();
 mountApp();
 mountEcdsaDemo();
+// After mountApp: the strip opens tabs through the tab group's own click handlers.
+mountExhibitStrip();
 
 const challenge = document.getElementById('challenge');
 if (challenge) {

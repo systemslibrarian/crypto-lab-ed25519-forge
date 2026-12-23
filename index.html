@@ -140,15 +140,11 @@
     <div id="app">
       <a class="skip-link" href="#main-content">Skip to main content</a>
       <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+      <!-- The page layout every lab shares, top to bottom: hero, Challenge callout,
+           numbered exhibit strip, the exhibits (Challenge last), then Further
+           reading, Related demos and the scripture footer. .lab-shell is the one
+           content column that <main> and the three end blocks share. -->
       <div class="lab-shell">
-        <!-- Intentionally a <div>, not a <header>: a <header> here is not inside
-             any sectioning element, so it would map to a SECOND banner landmark
-             alongside the shared .cl-topbar (the dedupe script only demotes
-             <header>s that are direct children of <body>). -->
-        <div class="lab-topbar">
-          <a class="portfolio-badge" href="https://systemslibrarian.github.io/crypto-lab/" target="_blank" rel="noreferrer">crypto-lab portfolio</a>
-        </div>
-
         <main id="main-content" class="lab-main" tabindex="-1">
           <header class="cl-hero">
             <div class="cl-hero-main">
@@ -164,6 +160,20 @@
           <aside class="challenge-callout" aria-label="Student challenge">
             <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
           </aside>
+
+          <nav class="exhibit-strip" aria-label="Exhibits">
+            <ol role="list">
+              <li><a class="exhibit-strip-item" href="#first-look"><span class="exhibit-strip-num" aria-hidden="true">01</span> Start here</a></li>
+              <li><a class="exhibit-strip-item" href="#panel-key-forge"><span class="exhibit-strip-num" aria-hidden="true">02</span> Key Forge</a></li>
+              <li><a class="exhibit-strip-item" href="#panel-sign"><span class="exhibit-strip-num" aria-hidden="true">03</span> Sign</a></li>
+              <li><a class="exhibit-strip-item" href="#panel-verify"><span class="exhibit-strip-num" aria-hidden="true">04</span> Verify</a></li>
+              <li><a class="exhibit-strip-item" href="#tab-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Ed25519 vs ECDSA</a></li>
+              <li><a class="exhibit-strip-item" href="#tab-2"><span class="exhibit-strip-num" aria-hidden="true">06</span> The Math</a></li>
+              <li><a class="exhibit-strip-item" href="#tab-3"><span class="exhibit-strip-num" aria-hidden="true">07</span> Pitfalls &amp; ZIP215</a></li>
+              <li><a class="exhibit-strip-item" href="#tab-4"><span class="exhibit-strip-num" aria-hidden="true">08</span> Where It's Used</a></li>
+              <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">09</span> Challenge</a></li>
+            </ol>
+          </nav>
 
           <section class="first-look" id="first-look" aria-labelledby="first-look-h">
             <h2 id="first-look-h">Start here: sign a note, then change it</h2>
@@ -438,9 +448,9 @@ one formula · all inputs · no exceptions</pre>
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;color:var(--text-muted);font-family:ui-monospace,Menlo,Consolas,monospace">
-  <div><a href="https://github.com/systemslibrarian/crypto-lab-ed25519-forge" style="color:var(--accent,#35d6bb)">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:var(--accent,#35d6bb)">More crypto-lab demos</a></div>
-  <div style="margin-top:.75rem">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
+<footer class="scripture-footer">
+  <p class="footer-links"><a href="https://github.com/systemslibrarian/crypto-lab-ed25519-forge">Source on GitHub</a> · <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></p>
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
 </footer>
       </div>
     </div>
