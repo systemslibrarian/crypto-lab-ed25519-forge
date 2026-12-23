@@ -401,39 +401,42 @@ one formula · all inputs · no exceptions</pre>
               <p><strong>Names and roles:</strong> <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1">Ed25519</a> signs on edwards25519; <a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-5">X25519</a> performs Diffie-Hellman using Curve25519. Both public keys occupy 32 bytes, but their encodings and purposes differ. The roughly 128-bit security target is classical; <a href="https://arxiv.org/abs/quant-ph/9508027">Shor's discrete-log algorithm</a> on a sufficiently capable quantum computer threatens both schemes. Quantum computers exist today. A fault-tolerant machine could still be too small or slow to forge signatures for real keys. No one has publicly demonstrated that Q-Day capability for either scheme.</p>
             </div>
           </section>
-
-          <section class="info-panel" aria-labelledby="reading-heading">
-            <h2 id="reading-heading">Further reading</h2>
-            <ul>
-              <li><a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1">RFC 8032 §5.1 and §8</a> — primary Ed25519 specification: key generation, deterministic signing, verification and implementation considerations.</li>
-              <li><a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-5">RFC 7748 §5</a> — X25519's separate key-agreement function and encoding.</li>
-              <li><a href="https://signal.org/docs/specifications/xeddsa/">Signal's XEdDSA specification</a> — how the related signature scheme differs from plain Ed25519.</li>
-              <li><a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum">CEO Economy: Elliptic curve cryptography explained</a> (10 December 2026) — secondary overview; use the specifications above for the exact algorithm and nonce behavior.</li>
-            </ul>
-          </section>
-
-          <section class="related-links" aria-label="Related crypto-lab demos">
-            <h3>Explore Related Demos</h3>
-            <a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/" target="_blank" rel="noreferrer">ecdsa-forge</a>
-            <a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/" target="_blank" rel="noreferrer">curve-lens</a>
-            <a href="https://systemslibrarian.github.io/crypto-lab-curve448/" target="_blank" rel="noreferrer">curve448</a>
-            <a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/" target="_blank" rel="noreferrer">rsa-forge</a>
-            <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/" target="_blank" rel="noreferrer">frost-threshold</a>
-          </section>
         </main>
 <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction papers and implementation specifications for the components used in this lab.</p>
-    <ul>
-      <li><strong>Ed25519 specification.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The defining signing, verification and encoding reference.</li>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Original Ed25519 paper.</strong> Daniel J. Bernstein, Niels Duif, Tanja Lange, Peter Schwabe, Bo-Yin Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), 2012, pp. 77-89. <a href="https://doi.org/10.1007/s13389-012-0027-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s13389-012-0027-1</a>. The design paper behind Ed25519: fast signing and verification on an elliptic curve at a 2¹²⁸ security level, with 32-byte public keys and 64-byte signatures, and no data flow from secret keys to array indices or branch conditions. These are the keys and signatures that Key Forge, Sign and Verify show.</li>
+      <li><strong>Ed25519 specification.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The defining signing, verification and encoding reference; sections 5.1 and 8 cover key generation, deterministic signing, verification and implementation considerations.</li>
+      <li><strong>Why Ed25519 verifiers disagree.</strong> Konstantinos Chalkias, François Garillot, Valeria Nikolaenko. Taming the Many EdDSAs. Security Standardisation Research (SSR 2020), Springer, 2020, pp. 67-90. <a href="https://doi.org/10.1007/978-3-030-64357-7_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-64357-7_4</a>. Catalogues how EdDSA implementations disagree about whether the same bytes are a valid signature: canonical S, encodings of R and A, small- and mixed-order points, and cofactored or cofactorless equations. The Pitfalls &amp; ZIP215 tab and the lab&#39;s tests use the twelve test vectors its authors published, and the Challenge card links it.</li>
+      <li><strong>Security proofs for the Ed25519 variants.</strong> Jacqueline Brendel, Cas Cremers, Dennis Jackson, Mang Zhao. The Provable Security of Ed25519: Theory and Practice. 2021 IEEE Symposium on Security and Privacy (SP), IEEE, 2021, pp. 1659-1676. <a href="https://doi.org/10.1109/SP40001.2021.00042" target="_blank" rel="noopener noreferrer">doi:10.1109/SP40001.2021.00042</a>. Gives the first detailed proofs of which security properties the Ed25519 variants have, including existential and strong unforgeability and resilience against key substitution. The Pitfalls &amp; ZIP215 tab points to it for the line between a malicious-key message-binding failure and an EUF-CMA forgery against an honest key.</li>
+      <li><strong>Fault attack on deterministic EdDSA signing.</strong> Niels Samwel, Lejla Batina. Practical Fault Injection on Deterministic Signatures: The Case of EdDSA. Progress in Cryptology – AFRICACRYPT 2018, LNCS 10831, Springer, 2018, pp. 306-321. <a href="https://doi.org/10.1007/978-3-319-89339-6_17" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-89339-6_17</a>. A practical fault-injection attack on EdDSA signing that recovers the private scalar from correct and faulted signatures. The Ed25519 vs ECDSA tab cites it when it says that deterministic nonces do not protect against active faults.</li>
+      <li><strong>Quantum algorithm for discrete logarithms.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. <a href="https://doi.org/10.1137/S0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/S0097539795293172</a>. Why a classical security target does not mean post-quantum protection.</li>
+      <li><strong>X25519 key agreement.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Section 5: X25519&#39;s separate key-agreement function and encoding.</li>
+      <li><strong>Signal&#39;s XEdDSA specification.</strong> Trevor Perrin (ed.). The XEdDSA and VXEdDSA Signature Schemes. Signal, Revision 1, 2016-10-20. <a href="https://signal.org/docs/specifications/xeddsa/" target="_blank" rel="noopener noreferrer">Official specification</a>. How the related signature scheme differs from plain Ed25519: Montgomery-format keys, signature compatibility and the random signing input.</li>
       <li><strong>SHA-512 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function standard for the SHA-512 component of Ed25519.</li>
+      <li><strong>Secondary overview of elliptic curve cryptography.</strong> CEO Economy. Elliptic curve cryptography explained. 10 December 2026. <a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum" target="_blank" rel="noopener noreferrer">CEO Economy article</a>. Secondary overview; use the specifications above for the exact algorithm and nonce behavior.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/">ECDSA Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-curve-lens/">Curve Lens</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-curve448/">Curve448</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">RSA Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;color:var(--text-muted);font-family:ui-monospace,Menlo,Consolas,monospace">
   <div><a href="https://github.com/systemslibrarian/crypto-lab-ed25519-forge" style="color:var(--accent,#35d6bb)">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:var(--accent,#35d6bb)">More crypto-lab demos</a></div>

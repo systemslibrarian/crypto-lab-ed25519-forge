@@ -1,11 +1,70 @@
 [
   {
+    "label": "Original Ed25519 paper",
+    "citation": "Daniel J. Bernstein, Niels Duif, Tanja Lange, Peter Schwabe, Bo-Yin Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), 2012, pp. 77-89.",
+    "doi": "10.1007/s13389-012-0027-1",
+    "catalogId": "CL22865",
+    "checkedUtc": "2026-12-23",
+    "note": "The design paper behind Ed25519: fast signing and verification on an elliptic curve at a 2¹²⁸ security level, with 32-byte public keys and 64-byte signatures, and no data flow from secret keys to array indices or branch conditions. These are the keys and signatures that Key Forge, Sign and Verify show."
+  },
+  {
     "label": "Ed25519 specification",
     "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
     "doi": "10.17487/RFC8032",
     "catalogId": "CL18623",
     "checkedUtc": "2026-12-21",
-    "note": "The defining signing, verification and encoding reference."
+    "note": "The defining signing, verification and encoding reference; sections 5.1 and 8 cover key generation, deterministic signing, verification and implementation considerations."
+  },
+  {
+    "label": "Why Ed25519 verifiers disagree",
+    "citation": "Konstantinos Chalkias, François Garillot, Valeria Nikolaenko. Taming the Many EdDSAs. Security Standardisation Research (SSR 2020), Springer, 2020, pp. 67-90.",
+    "doi": "10.1007/978-3-030-64357-7_4",
+    "catalogId": "EP2020-1244",
+    "checkedUtc": "2026-12-23",
+    "note": "Catalogues how EdDSA implementations disagree about whether the same bytes are a valid signature: canonical S, encodings of R and A, small- and mixed-order points, and cofactored or cofactorless equations. The Pitfalls & ZIP215 tab and the lab's tests use the twelve test vectors its authors published, and the Challenge card links it."
+  },
+  {
+    "label": "Security proofs for the Ed25519 variants",
+    "citation": "Jacqueline Brendel, Cas Cremers, Dennis Jackson, Mang Zhao. The Provable Security of Ed25519: Theory and Practice. 2021 IEEE Symposium on Security and Privacy (SP), IEEE, 2021, pp. 1659-1676.",
+    "doi": "10.1109/SP40001.2021.00042",
+    "catalogId": "CL238",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives the first detailed proofs of which security properties the Ed25519 variants have, including existential and strong unforgeability and resilience against key substitution. The Pitfalls & ZIP215 tab points to it for the line between a malicious-key message-binding failure and an EUF-CMA forgery against an honest key."
+  },
+  {
+    "label": "Fault attack on deterministic EdDSA signing",
+    "citation": "Niels Samwel, Lejla Batina. Practical Fault Injection on Deterministic Signatures: The Case of EdDSA. Progress in Cryptology – AFRICACRYPT 2018, LNCS 10831, Springer, 2018, pp. 306-321.",
+    "doi": "10.1007/978-3-319-89339-6_17",
+    "catalogId": "CL18864",
+    "checkedUtc": "2026-12-23",
+    "note": "A practical fault-injection attack on EdDSA signing that recovers the private scalar from correct and faulted signatures. The Ed25519 vs ECDSA tab cites it when it says that deterministic nonces do not protect against active faults."
+  },
+  {
+    "label": "Quantum algorithm for discrete logarithms",
+    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
+    "doi": "10.1137/S0097539795293172",
+    "catalogId": "ARX-quant-ph-9508027v2",
+    "checkedUtc": "2026-12-23",
+    "note": "Why a classical security target does not mean post-quantum protection."
+  },
+  {
+    "label": "X25519 key agreement",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-23",
+    "note": "Section 5: X25519's separate key-agreement function and encoding."
+  },
+  {
+    "label": "Signal's XEdDSA specification",
+    "citation": "Trevor Perrin (ed.). The XEdDSA and VXEdDSA Signature Schemes. Signal, Revision 1, 2016-10-20.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://signal.org/docs/specifications/xeddsa/",
+    "linkLabel": "Official specification",
+    "noDoiReason": "Signal publishes its protocol specifications on its own site; the official page and revision are cited.",
+    "note": "How the related signature scheme differs from plain Ed25519: Montgomery-format keys, signature compatibility and the random signing input."
   },
   {
     "label": "SHA-512 component",
@@ -14,5 +73,16 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The hash-function standard for the SHA-512 component of Ed25519."
+  },
+  {
+    "label": "Secondary overview of elliptic curve cryptography",
+    "citation": "CEO Economy. Elliptic curve cryptography explained. 10 December 2026.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "officialSource": "https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum",
+    "linkLabel": "CEO Economy article",
+    "noDoiReason": "A magazine article on the web; it is cited by its URL and publication date.",
+    "note": "Secondary overview; use the specifications above for the exact algorithm and nonce behavior."
   }
 ]
