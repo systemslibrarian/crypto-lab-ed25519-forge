@@ -104,7 +104,7 @@ npm run test:challenge-mutations  # deliberate mistakes in the rules of the Chal
 ```
 
 - **54 unit tests**, 13 of them for the Challenge.
-- **14 tests for the Python kit**, which has its own separate Python version of both verification modes.
+- **21 tests for the Python kit**, which has its own separate Python version of both verification modes.
 - **30 browser tests**. They run real Python in the page, and they check the panel for accessibility problems after a finished run.
 - **48 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
 
