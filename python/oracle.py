@@ -95,6 +95,8 @@ class Game:
         if exercise not in EXERCISES:
             raise ValueError(f"choose one of: {', '.join(EXERCISES)}")
         self._target = target or fresh_target()
+        # A normal public key is a secret number times the base point. The secret number is not kept.
+        self._normal_key = edwards.encode(edwards.multiply(1 + secrets.randbelow(edwards.L - 1), edwards.BASE))
         self._info_calls = 0
         self._multiply_calls = 0
 
@@ -131,7 +133,12 @@ class Game:
             raise TypeError("forge(oracle) must return the signature as one bytes value of 64 bytes: R + S")
         if len(answer) != 64:
             raise ValueError(f"forge(oracle) must return exactly 64 bytes, 32 for R and 32 for S, but it returned {len(answer)}")
-        return judge(answer, self._target)
+        result = judge(answer, self._target)
+        message = self._target.message.encode("utf-8")
+        if zip215_mode(answer, message, self._target.public_key):
+            decision = "accepted" if zip215_mode(answer, message, self._normal_key) else "rejected"
+            result = result._replace(detail=f"{result.detail}; under a normal public key, ZIP215 mode {decision} the same 64 bytes")
+        return result
 
 
 def create_game(exercise):

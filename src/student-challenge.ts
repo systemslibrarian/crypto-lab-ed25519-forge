@@ -78,7 +78,7 @@ export function mountEd25519Challenge(panel: HTMLElement): StudentWorkspace {
     runtimeHint:
       'Every game starts your program again from the beginning, with a new message and a new choice of the key. Your Python runs inside this page, in a separate worker. A program that needs more than 4 seconds is stopped, and the next run starts clean.',
     traceHint:
-      'This shows what the two modes decided and which calls your program made. The exported file also holds the R and S that your program returned.',
+      'This shows what the two modes decided and which calls your program made. When ZIP215 mode accepts, it also shows what that mode decides about the same 64 bytes under a normal public key. The exported file also holds the R and S that your program returned.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
@@ -87,6 +87,7 @@ export function mountEd25519Challenge(panel: HTMLElement): StudentWorkspace {
         'Run the starter without changing it. ZIP215 mode rejects its answer. Explain why R does not fit S.',
         'Make a program that wins with one fixed S, and let it print the message, R and S. Press "Step one" two times and compare what it prints. What do you see?',
         'Change your program so that S is 0 and R is 32 zero bytes. Explain why ZIP215 mode accepts, and why the game does not count it.',
+        'Run your winning program again and read what happened to the same 64 bytes under a normal public key. Explain the difference with the term 8 · k · A.',
         'A dishonest signer uses a public key of small order to sign a contract. Explain why this signature does not show which text was signed.',
       ],
       handIn: 'Hand in your program, the exported results, and one sentence that says which rule of strict mode stops your signature.',

@@ -38,6 +38,9 @@ You win a game when three things are true:
 2. S is not 0. With S = 0, even 64 zero bytes are accepted, so that does not count.
 3. Strict mode rejects the same 64 bytes. It rejects every public key of small order.
 
+When ZIP215 mode accepts your 64 bytes, the game also tries them under a normal public key and prints
+what ZIP215 mode decides there.
+
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 

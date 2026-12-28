@@ -90,11 +90,13 @@ describe('small-order Challenge', () => {
       const game = createSmallOrderChallenge();
       const outcome = await game.finish(game.parseResult(await solve(game, BigInt(trial) + 1n)));
       expect(outcome).toMatchObject({ won: true, title: 'ZIP215 mode accepted, strict mode rejected' });
+      expect(outcome.detail).toContain('Under a normal public key, ZIP215 mode rejected the same 64 bytes.');
 
       const control = createSmallOrderChallenge();
       const { public_key: key } = await info(control);
       const lost = await control.finish(control.parseResult(join(key, littleEndian(12345n))));
       expect(lost).toMatchObject({ won: false, title: 'ZIP215 mode rejected this signature' });
+      expect(lost.detail).not.toContain('normal public key');
     }
   });
 
@@ -228,6 +230,7 @@ describe('small-order Challenge', () => {
       zip215_mode: 'accept',
       strict_mode: 'reject',
       s_is_not_zero: true,
+      normal_key_zip215_mode: 'reject',
     });
     expect(await play(answer('64 zero bytes'), TARGET)).toMatchObject({ zip215_mode: 'accept', s_is_not_zero: false });
     expect(await play(answer('R does not fit S'), TARGET)).toMatchObject({ zip215_mode: 'reject' });

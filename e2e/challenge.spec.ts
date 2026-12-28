@@ -48,6 +48,7 @@ test('64 zero bytes are accepted by ZIP215 mode but do not win, and the page say
   expect(await wins(page, 'def forge(oracle) -> bytes:\n    return bytes(64)\n')).toBe(0);
   await expect(page.locator('#student-trial')).toContainText('Accepted, but S is 0');
   await expect(page.locator('#student-trial')).toContainText('even 64 zero bytes are accepted');
+  await expect(page.locator('#student-trial')).toContainText('Under a normal public key, ZIP215 mode rejected the same 64 bytes.');
 });
 
 test('the quick reference shows the return value and the byte order of this lab', async ({ page }) => {

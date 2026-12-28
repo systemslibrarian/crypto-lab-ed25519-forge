@@ -62,7 +62,7 @@ A game is won only when all of these are true:
 
 Strict mode rejects every small-order key before it looks at the equation. So the third condition holds in every game, whatever the message is.
 
-The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. The worked solution wins every game. The starter wins none, and neither does a program that returns the public key as `R`. A random answer wins with a chance below 2⁻²⁵⁰. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about small-order keys that the game makes on purpose. It says nothing about a key that was generated in the normal way.
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. The worked solution wins every game. The starter wins none, and neither does a program that returns the public key as `R`. When ZIP215 mode accepts an answer, the page and the Python kit also try the same 64 bytes under a normal public key, where ZIP215 mode rejects them. A random answer wins with a chance below 2⁻²⁵⁰. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about small-order keys that the game makes on purpose. It says nothing about a key that was generated in the normal way.
 
 Both decisions come from the same `@noble/curves` calls as in exhibit 4. The rules of the game are in `src/challenge/small-order.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
 

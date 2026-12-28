@@ -21,7 +21,7 @@ import {
   type StudentGame,
 } from 'crypto-lab-hidden-bit/experiments';
 
-import { verifySignature } from '../forge';
+import { generateKeypair, verifySignature } from '../forge';
 import { INFO_LIMIT, MULTIPLY_LIMIT } from './limits';
 
 /** A signature is R (32 bytes) followed by S (32 bytes). */
@@ -145,6 +145,8 @@ export interface SmallOrderOptions {
 /** One fresh game for the browser Challenge. */
 export function createSmallOrderChallenge(options: SmallOrderOptions = {}): StudentGame<Uint8Array> {
   const target = options.target ?? freshTarget();
+  // Made in the normal way. The secret half is not kept.
+  const normalKey = generateKeypair().publicKey;
 
   return createBudgetedGame<Uint8Array>({
     budget: MULTIPLY_LIMIT,
@@ -171,9 +173,14 @@ export function createSmallOrderChallenge(options: SmallOrderOptions = {}): Stud
     parseResult: readSignature,
     judge(signature): KitJudgement {
       const result = evaluateSignature(signature, target);
+      const { title, detail } = explainSignature(result, signature, target);
+      const normalAccepts = verifySignature(target.message, signature, normalKey);
       return {
         won: result.won,
-        ...explainSignature(result, signature, target),
+        title,
+        detail: result.zip215Accepts
+          ? `${detail} Under a normal public key, ZIP215 mode ${normalAccepts ? 'accepted' : 'rejected'} the same 64 bytes.`
+          : detail,
         record: {
           message: target.message,
           public_key: hexString(target.publicKey),
@@ -182,6 +189,7 @@ export function createSmallOrderChallenge(options: SmallOrderOptions = {}): Stud
           zip215_mode: result.zip215Accepts ? 'accept' : 'reject',
           strict_mode: result.strictRejects ? 'reject' : 'accept',
           s_is_not_zero: result.sIsNotZero,
+          normal_key_zip215_mode: normalAccepts ? 'accept' : 'reject',
         },
       };
     },

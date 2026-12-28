@@ -100,6 +100,10 @@ class GameTests(unittest.TestCase):
         for key in oracle.SMALL_ORDER_POINTS:
             self.assertTrue(oracle.judge(ANSWERS["R fits S"], oracle.Target(oracle.fresh_target().message, key)).won)
         self.assertFalse(oracle.judge(ANSWERS["R fits S"], NORMAL).won)
+        words = "under a normal public key, ZIP215 mode rejected the same 64 bytes"
+        for name in ("R fits S", "64 zero bytes"):
+            self.assertIn(words, new_game().finish(ANSWERS[name]).detail)
+        self.assertNotIn("normal public key", new_game().finish(ANSWERS["R does not fit S"]).detail)
 
     def test_answers_without_the_idea_never_win(self):
         target = oracle.fresh_target()
