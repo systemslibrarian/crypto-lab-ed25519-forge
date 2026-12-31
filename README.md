@@ -13,6 +13,7 @@ In the Challenge at the end of the page, students write a small Python program t
 - **Systems requiring deterministic signature output** — Correct Ed25519 signing derives its nonce from secret material and the message, so it needs no fresh randomness for each signature. Key generation still requires secure randomness. Determinism alone gives no protection against implementation faults or side-channel leakage. [RFC 8032 §§5.1.5–5.1.6 and §8](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1.5).
 - **High-throughput verification workloads** — Verification throughput depends on the implementation, hardware and workload. This lab provides no paired P-256 timing from which to infer a speed ratio.
 - **Do NOT use Ed25519 for key agreement or encryption** — Ed25519 is a signature scheme; for Diffie-Hellman key exchange on the same curve family, use X25519 instead.
+- **For new systems, plan for post-quantum signatures** — NIST lists Ed25519 as deprecated, and disallowed after 2027 except for legacy use. See [Curve status](#curve-status--dec-2026) below.
 - Do NOT treat this as production code — it is a browser teaching demo, not a hardened signing library.
 
 ## Live Demo
@@ -109,6 +110,10 @@ npm run test:challenge-mutations  # deliberate mistakes in the rules of the Chal
 - **48 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
 
 `python/fixtures/small-order.json` holds the values that the page and the kit must both reproduce. They were computed with the Python code printed in RFC 8032 section 6, not with this lab's code. The file also holds public keys and signatures from RFC 8032 section 7.1, and the twelve vectors that the authors of *Taming the Many EdDSAs* published, with the published ZIP215 results.
+
+## Curve status · Dec 2026
+
+Reviewed **31 December 2026**. **OFFICIAL ACTION:** on 30 December 2026, ODNI, ONCD, NSA, CISA and NIST asked organizations to move quickly from prime-field elliptic curves other than P-384 and P-521 to post-quantum cryptography. The statement names **Ed25519** as an example. The same day, NIST listed Ed25519 as deprecated. After 2027 it is disallowed, except for legacy use such as verifying signatures on information that is already protected. The statement publishes no attack, cost, or security level. For new designs, plan for a post-quantum signature such as ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). The small-order key exhibit in this lab is a separate matter: it is about which checks a verifier makes, not about the strength of the curve. [Joint statement](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography) · [NIST transitions](https://csrc.nist.gov/projects/crypto-transitions) · [dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md)
 
 ## Further reading
 
